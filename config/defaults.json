@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "window": {
+    "title_contains": "",
+    "process": "",
+    "hwnd": null,
+    "min_width": 640,
+    "min_height": 400,
+    "follow": true
+  },
+  "region": {
+    "x0": 0.08,
+    "y0": 0.755,
+    "x1": 0.92,
+    "y1": 0.93
+  },
+  "capture": {
+    "min_interval_ms": 180
+  },
+  "ocr": {
+    "engine": "paddle",
+    "language": "en",
+    "scale": 2.0,
+    "contrast": 1.6,
+    "invert": false
+  },
+  "dedup": {
+    "hold_ms": 50,
+    "hold_no_end_ms": 1000,
+    "min_chars": 2,
+    "sig_threshold": 0.05,
+    "force_ms": 350,
+    "force_idle_ms": 1500
+  },
+  "partial": {
+    "enabled": false,
+    "min_chars": 6,
+    "min_interval_ms": 350,
+    "max_per_line": 4
+  },
+  "translate": {
+    "backend": "api",
+    "model_dir": "",
+    "max_decoding_length": 128,
+    "beam_size": 1,
+    "cache_size": 2000,
+    "threads": 6,
+    "max_new_tokens": 96,
+    "quantize": true,
+    "api": {
+      "enabled": true,
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "timeout": 15,
+      "temperature": 0.3,
+      "context_lines": 2,
+      "warmup": true
+    },
+    "engine": "llm",
+    "stream": true,
+    "glossary": {
+      "Rikka": "里香",
+      "Mayuri": "真由理",
+      "Suoh": "苏芳",
+      "Erika": "艾莉卡",
+      "Nerine": "妮琳",
+      "リッカ": "里香",
+      "マユリ": "真由理",
+      "スオウ": "苏芳",
+      "エリカ": "艾莉卡",
+      "ネリネ": "妮琳"
+    }
+  },
+  "glossary": {
+    "Rikka": "里香",
+    "Mayuri": "真由理",
+    "Suoh": "苏芳",
+    "Erika": "艾莉卡",
+    "Nerine": "妮琳"
+  },
+  "overlay": {
+    "width": 1380,
+    "height": 0,
+    "alpha": 0.0,
+    "transparent": true,
+    "bg": "#101418",
+    "fg": "#ffffff",
+    "provisional_color": "#bdbdbd",
+    "font_family": "Microsoft YaHei UI",
+    "font_size": 32,
+    "font_weight": "normal",
+    "line_spacing": 1.25,
+    "text_align": "center",
+    "stroke_width": 2,
+    "stroke_color": "#000000",
+    "show_speaker": true,
+    "x_offset": 0,
+    "y_offset": -12,
+    "max_lines": 4
+  },
+  "log": {
+    "jsonl": true,
+    "verbose_ocr": true
+  },
+  "ui": {}
+}

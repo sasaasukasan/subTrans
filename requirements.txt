@@ -1,0 +1,19 @@
+# subTrans 运行时依赖（Python 3.11 / Windows）
+# 安装：.venv\Scripts\python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple/
+PySide6==6.12.1
+mss==10.2.0
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+winsdk==1.0.0b10
+requests==2.34.2
+
+# 日语模块（默认关闭；core/features.py 的 JA_OCR_ENABLED=True 时才需要）
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+pyclipper==1.4.0
+PyYAML==6.0.4
+shapely==2.2.0
+tesserocr==2.13.0
+
+# 打包 exe
+pyinstaller==6.22.3

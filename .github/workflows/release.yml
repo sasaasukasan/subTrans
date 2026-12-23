@@ -1,0 +1,68 @@
+name: Build Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Build exe
+        run: python -m PyInstaller subTrans.spec --noconfirm
+
+      - name: Self check (non-fatal)
+        shell: bash
+        run: |
+          cd dist/subTrans
+          ./subTrans.exe --check || true
+          echo "===== selfcheck.log ====="
+          cat selfcheck.log || true
+          if grep -q FAIL selfcheck.log 2>/dev/null; then
+            echo "::warning::selfcheck reported FAIL lines (see log above)"
+          fi
+
+      - name: Clean user data
+        shell: bash
+        run: |
+          rm -f dist/subTrans/config/config.json
+          rm -f dist/subTrans/*.log
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/subTrans -DestinationPath subTrans-windows-x64.zip -CompressionLevel Optimal
+          Get-Item subTrans-windows-x64.zip | Select-Object Name, Length
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" subTrans-windows-x64.zip \
+            --title "subTrans ${GITHUB_REF_NAME}" \
+            --notes "Windows 绿色版（x64）。下载 zip 解压后直接运行 subTrans.exe，无需安装 Python。翻译需要大模型 API Key（DeepSeek），在「翻译设置」页填写或自动读取环境变量 / DSH 凭据。"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: subTrans-windows-x64
+          path: subTrans-windows-x64.zip

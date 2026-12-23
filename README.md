@@ -1,5 +1,9 @@
 # subTrans — 游戏字幕实时翻译（GUI 版）
 
+> **下载（Windows 绿色版）**：[点击下载 subTrans-windows-x64.zip](https://github.com/sasaasukasan/subTrans/releases/latest/download/subTrans-windows-x64.zip)
+> 解压后运行 `subTrans.exe` 即可，无需安装 Python。全部版本见 [Releases](https://github.com/sasaasukasan/subTrans/releases)。
+> 翻译需要大模型 API Key（DeepSeek），在「翻译设置」页填写，或自动读取环境变量 `DEEPSEEK_API_KEY` / DSH 凭据。
+
 任意窗口的英文（可扩展其他语言）字幕 → 本地 OCR → 翻译 → 游戏画面顶部的**置顶透明字幕窗**。
 当前是 **P0–P5 全部完成**：选窗口 / 框选区域 / 启停 / 识别历史、显示样式、翻译设置、可打包成绿色版 exe。**没有托盘、没有全局热键**：点 × 就是退出。
 

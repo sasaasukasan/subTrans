@@ -32,12 +32,13 @@ jobs:
         shell: bash
         run: |
           cd dist/subTrans
-          ./subTrans.exe --check || true
+          timeout 120 ./subTrans.exe --check || echo "selfcheck timed out or failed (non-fatal)"
           echo "===== selfcheck.log ====="
-          cat selfcheck.log || true
+          cat selfcheck.log 2>/dev/null || true
           if grep -q FAIL selfcheck.log 2>/dev/null; then
             echo "::warning::selfcheck reported FAIL lines (see log above)"
           fi
+          rm -f selfcheck.log
 
       - name: Clean user data
         shell: bash
